@@ -1,136 +1,120 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio — Renniel Dotdot</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
-  <script defer src="script.js"></script>
 </head>
 <body>
+  <!-- Header -->
   <header class="site-header">
-    <div class="logo">Portfolio</div>
-    <nav class="nav" aria-label="Main navigation">
-      <a class="nav-link active" href="#home">Home</a>
-      <a class="nav-link" href="#resume">Resume / CV</a>
-      <a class="nav-link" href="#projects">Projects</a>
-      <a class="nav-link" href="#labs">Lab Activity</a>
-      <a class="nav-link" href="#contact">Contact</a>
-    </nav>
-    <button class="nav-toggle" aria-label="menu" aria-expanded="false">☰</button>
+    <div class="container">
+      <div class="logo">Portfolio</div>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#resume">Resume / CV</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#labs">Lab Activity</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="menu" aria-expanded="false">☰</button>
+    </div>
   </header>
 
   <main>
+    <!-- Hero Section -->
     <section id="home" class="hero">
-      <div class="hero-left">
-        <p class="eyebrow">Hello, I am</p>
-        <h1 class="name">
-          <span class="line1">Renniel</span>
-          <span class="line2">Dotdot</span>
-        </h1>
-        <p class="tagline">"Turning Concepts into Digital Solutions."</p>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-left">
+            <p class="eyebrow">Hello, I am</p>
+            <h1 class="name">
+              <span class="line1">Renniel</span>
+              <span class="line2">Dotdot</span>
+            </h1>
+            <p class="tagline">"Turning Concepts into Digital Solutions."</p>
 
-        <div class="socials">
-          <a title="Instagram" href="https://www.instagram.com/ren.exee_/" class="icon">
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a title="Facebook" href="https://www.facebook.com/renniel.dot.dot.2024" class="icon">
-            <i class="fab fa-facebook-f"></i>
-          </a>
-          <a title="GitHub" href="https://github.com/renniel-lab" class="icon">
-            <i class="fab fa-github"></i>
-          </a>
+            <div class="socials">
+              <a title="Instagram" href="https://www.instagram.com/ren.exee_/" class="icon">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a title="Facebook" href="https://www.facebook.com/renniel.dot.dot.2024" class="icon">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a title="GitHub" href="https://github.com/renniel-lab" class="icon">
+                <i class="fab fa-github"></i>
+              </a>
+            </div>
+
+            <div class="ctas">
+              <a class="btn btn-primary" href="#contact">Contact Me</a>
+              <a class="btn btn-outline" href="#projects">Projects</a>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="portrait-wrap">
+              <picture>
+                <source srcset="assets/pR.png" type="image/png">
+                <img src="assets/pR.png" alt="Portrait of Renniel Dotdot" class="portrait" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </div>
         </div>
-
-        <div class="ctas">
-          <a class="btn btn-primary" href="#contact">Contact Me</a>
-          <a class="btn btn-outline" href="#projects">Projects</a>
-        </div>
-      </div>
-
-      <div class="hero-right">
-        <div class="portrait-wrap portrait-right">
-          <picture>
-            <source srcset="assets/pR.png" type="image/png">
-            <source srcset="assets/portrait.svg" type="image/svg+xml">
-            <img src="assets/pR.png" alt="Portrait of Renniel Dotdot" class="portrait professional" loading="lazy" decoding="async" width="600" height="760">
-          </picture>
-        </div>
-        <svg class="hero-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <radialGradient id="g1" cx="20%" cy="20%">
-              <stop offset="0%" stop-color="#1b1b3a" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#070621" stop-opacity="0"/>
-            </radialGradient>
-            <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="28" />
-            </filter>
-          </defs>
-
-          <circle cx="880" cy="220" r="180" fill="#ff2b2b" fill-opacity="0.12" filter="url(#blur)" />
-          <circle cx="1020" cy="600" r="110" fill="#ff2b2b" fill-opacity="0.16" filter="url(#blur)" />
-          <circle cx="720" cy="520" r="60" fill="#ff2b2b" fill-opacity="0.9" />
-
-          <rect x="1120" y="0" width="80" height="260" rx="18" fill="#ff2b2b" />
-          <circle cx="1100" cy="140" r="28" fill="#ff2b2b" />
-        </svg>
       </div>
     </section>
 
     <!-- Resume Section -->
-    <section id="resume" class="section container">
-      <h2 class="section-title">Resume & Contact</h2>
-      <div class="resume-grid">
-        <div class="resume-left">
-          <h3>Contact</h3>
-          <p><strong>Email:</strong> dotdotrenniel@gmail.com</p>
-          <p><strong>Phone:</strong> +63 948 445 1764</p>
-          <p><strong>Location:</strong> San Isidro, Magsaysay Davao del Sur, Philippines</p>
+    <section id="resume" class="section resume">
+      <div class="container">
+        <h2 class="section-title">Resume & Contact</h2>
+        <div class="resume-grid">
+          <div class="resume-left">
+            <h3>Contact</h3>
+            <p><strong>Email:</strong> dotdotrenniel@gmail.com</p>
+            <p><strong>Phone:</strong> +63 948 445 1764</p>
+            <p><strong>Location:</strong> San Isidro, Magsaysay Davao del Sur, Philippines</p>
 
-          <h3>Career Summary</h3>
-          <p>I'm a 3rd-year IT student who loves learning about web development. This project is part of my work for school and shows what I've learned in creating and designing websites.</p>
+            <h3>Career Summary</h3>
+            <p>I'm a 3rd-year IT student who loves learning about web development. This project is part of my work for school and shows what I've learned in creating and designing websites.</p>
 
-          <h3>Skills</h3>
-          <ul class="skills">
-            <li>HTML, CSS, JavaScript</li>
-            <li>Responsive Design & Accessibility</li>
-            <li>Java (basic)</li>
-            <li>Visual Studio (basic)</li>
-          </ul>
-        </div>
-
-        <div class="resume-right">
-          <div class="resume-header">
-            <h3>Resume</h3>
-            <a id="resumeDownload" class="btn btn-outline" href="assets/resume.jfif" download target="_blank" rel="noopener">Download PDF</a>
+            <h3>Skills</h3>
+            <ul class="skills">
+              <li>HTML, CSS, JavaScript</li>
+              <li>Responsive Design & Accessibility</li>
+              <li>Java (basic)</li>
+              <li>Visual Studio (basic)</li>
+            </ul>
           </div>
 
-          <div id="resumePreview" class="resume-preview" role="button" tabindex="0" aria-label="Open resume preview">
-            <object data="assets/resume.jfif" type="image/jpeg" width="100%" height="360">
-              <img src="assets/resume.jfif" alt="Resume preview" style="width:100%;height:auto;border-radius:8px;" />
-            </object>
-          </div>
-
-          <h3>Education</h3>
-          <div class="timeline">
-            <div class="item">
-              <div class="meta">2023 — 2024</div>
-              <div class="body">
-                <h4>Bachelor of Science in Information Technology</h4>
-                <p>Davao del Sur State College - BSIT</p>
-              </div>
+          <div class="resume-right">
+            <div class="resume-header">
+              <h3>Resume</h3>
+              <a id="resumeDownload" class="btn btn-outline" href="assets/resume.jfif" download target="_blank" rel="noopener">Download PDF</a>
             </div>
-          </div>
 
-          <h3>Education</h3>
-          <div class="timeline">
-            <div class="item">
-              <div class="meta">2021 — 2023</div>
-              <div class="body">
-                <h4>Senior High School (ICT)</h4>
-                <p>Barayong National High School</p>
+            <div id="resumePreview" class="resume-preview" role="button" tabindex="0" aria-label="Open resume preview">
+              <img src="assets/resume.jfif" alt="Resume preview" />
+            </div>
+
+            <h3>Education</h3>
+            <div class="timeline">
+              <div class="item">
+                <div class="meta">2023 — 2024</div>
+                <div class="body">
+                  <h4>Bachelor of Science in Information Technology</h4>
+                  <p>Davao del Sur State College - BSIT</p>
+                </div>
+              </div>
+              <div class="item">
+                <div class="meta">2021 — 2023</div>
+                <div class="body">
+                  <h4>Senior High School (ICT)</h4>
+                  <p>Barayong National High School</p>
+                </div>
               </div>
             </div>
           </div>
@@ -139,176 +123,161 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="section container">
-      <h2 class="section-title">Projects</h2>
-      <div class="projects-grid">
-        <article class="project-card">
-          <div class="project-icon">🛒</div>
-          <h3>Project Online Market</h3>
-          <p>The project that we make in OOP subject is the Online Market</p>
-          <p class="meta">Tech: Java, MySQL Workbench</p>
-          
-          <div class="project-gallery">
-            <div class="gallery-main">
-              <img src="assets/labs/7c507d7a-63c6-4035-9135-2b546edfbf89.jfif" alt="Project Alpha screenshot 1" loading="lazy" class="active">
+    <section id="projects" class="section projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-icon">🛒</div>
+            <h3>Project Online Market</h3>
+            <p>The project that we make in OOP subject is the Online Market</p>
+            <p class="meta">Tech: Java, MySQL Workbench</p>
+            
+            <div class="project-gallery">
+              <div class="gallery-main">
+                <img src="assets/labs/7c507d7a-63c6-4035-9135-2b546edfbf89.jfif" alt="Project Online Market screenshot" loading="lazy" class="active">
+              </div>
+              <div class="gallery-thumbnails">
+                <img src="assets/labs/7c507d7a-63c6-4035-9135-2b546edfbf89.jfif" alt="Thumbnail 1" class="thumbnail active" data-image="assets/labs/7c507d7a-63c6-4035-9135-2b546edfbf89.jfif">
+                <img src="assets/labs/f2431596-bb70-41c0-a51b-2ba24edfea99.jfif" alt="Thumbnail 2" class="thumbnail" data-image="assets/labs/f2431596-bb70-41c0-a51b-2ba24edfea99.jfif">
+                <img src="assets/labs/1.jfif" alt="Thumbnail 3" class="thumbnail" data-image="assets/labs/1.jfif">
+                <img src="assets/labs/2.jfif" alt="Thumbnail 4" class="thumbnail" data-image="assets/labs/2.jfif">
+              </div>
             </div>
-            <div class="gallery-thumbnails">
-              <img src="assets/labs/7c507d7a-63c6-4035-9135-2b546edfbf89.jfif" alt="Thumbnail 1" class="thumbnail" data-image="assets/labs/7c507d7a-63c6-4035-9135-2b546edfbf89.jfif">
-              <img src="assets/labs/f2431596-bb70-41c0-a51b-2ba24edfea99.jfif" alt="Thumbnail 2" class="thumbnail" data-image="assets/labs/f2431596-bb70-41c0-a51b-2ba24edfea99.jfif">
-              <img src="assets/labs/1.jfif" alt="Thumbnail 3" class="thumbnail" data-image="assets/labs/1.jfif">
-              <img src="assets/labs/2.jfif" alt="Thumbnail 4" class="thumbnail" data-image="assets/labs/2.jfif">
-            </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="project-card">
-        <div class="project-icon">🚦</div>
-          <h3>Traffic Management System</h3>
-          <p>The project that I make in Information Management subject is the Traffic Management System</p>
-          <p class="meta">Tech: Visual Code 2022, MySQL Workbench</p>
-          
-          <div class="project-gallery">
-            <div class="gallery-main">
-              <img src="assets/labs/0.jfif" alt="Project Alpha screenshot 1" loading="lazy" class="active">
+          <article class="project-card">
+            <div class="project-icon">🚦</div>
+            <h3>Traffic Management System</h3>
+            <p>The project that I make in Information Management subject is the Traffic Management System</p>
+            <p class="meta">Tech: Visual Code 2022, MySQL Workbench</p>
+            
+            <div class="project-gallery">
+              <div class="gallery-main">
+                <img src="assets/labs/0.jfif" alt="Traffic Management System screenshot" loading="lazy" class="active">
+              </div>
+              <div class="gallery-thumbnails">
+                <img src="assets/labs/0.jfif" alt="Thumbnail 1" class="thumbnail active" data-image="assets/labs/0.jfif">
+                <img src="assets/labs/Q.jfif" alt="Thumbnail 2" class="thumbnail" data-image="assets/labs/Q.jfif">
+                <img src="assets/labs/b5debfee-f44b-447d-9890-ae0818aff616.jfif" alt="Thumbnail 3" class="thumbnail" data-image="assets/labs/b5debfee-f44b-447d-9890-ae0818aff616.jfif">
+                <img src="assets/labs/6ba8f299-571d-40c3-8563-c637087cc8ff.jfif" alt="Thumbnail 4" class="thumbnail" data-image="assets/labs/6ba8f299-571d-40c3-8563-c637087cc8ff.jfif">
+              </div>
             </div>
-            <div class="gallery-thumbnails">
-              <img src="assets/labs/0.jfif" alt="Thumbnail 1" class="thumbnail" data-image="assets/labs/0.jfif">
-              <img src="assets/labs/Q.jfif" alt="Thumbnail 2" class="thumbnail" data-image="assets/labs/Q.jfif">
-              <img src="assets/labs/b5debfee-f44b-447d-9890-ae0818aff616.jfif" alt="Thumbnail 3" class="thumbnail" data-image="assets/labs/b5debfee-f44b-447d-9890-ae0818aff616.jfif">
-              <img src="assets/labs/6ba8f299-571d-40c3-8563-c637087cc8ff.jfif" alt="Thumbnail 4" class="thumbnail" data-image="assets/labs/6ba8f299-571d-40c3-8563-c637087cc8ff.jfif">
-              <img src="assets/labs/0fbf87ce-8c4a-4fad-bb67-121f25e848dc.jfif" alt="Thumbnail 5" class="thumbnail" data-image="assets/labs/0fbf87ce-8c4a-4fad-bb67-121f25e848dc.jfif">
-              <img src="assets/labs/7e8d8297-3b01-4b48-aa7c-d5d088caefe1.jfif" alt="Thumbnail 6" class="thumbnail" data-image="assets/labs/7e8d8297-3b01-4b48-aa7c-d5d088caefe1.jfif">
-              <img src="assets/labs/1a22d76e-412d-4467-950e-6f4dae0ae607.jfif" alt="Thumbnail 7" class="thumbnail" data-image="assets/labs/1a22d76e-412d-4467-950e-6f4dae0ae607.jfif">
-              <img src="assets/labs/fb0e7cc9-2cd1-416f-9d51-54ff91843909.jfif" alt="Thumbnail 8" class="thumbnail" data-image="assets/labs/fb0e7cc9-2cd1-416f-9d51-54ff91843909.jfif">
-              <img src="assets/labs/24d8d295-2380-4e46-b354-dd158d00efdf.jfif" alt="Thumbnail 9" class="thumbnail" data-image="assets/labs/24d8d295-2380-4e46-b354-dd158d00efdf.jfif">
-              <img src="assets/labs/1df76dc0-cb12-4226-89c4-09a523f32b8c.jfif" alt="Thumbnail 10" class="thumbnail" data-image="assets/labs/1df76dc0-cb12-4226-89c4-09a523f32b8c.jfif">
-            </div>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- Laboratory Activities Section -->
-    <section id="labs" class="section container">
-      <h2 class="section-title">Laboratory Activities (1 — 5)</h2>
-      <div class="labs-grid">
-        <article class="lab">
-          <h4>Activity 1 — Portfolio</h4>
-          <p>First Activity in Web Systems and Technology with 0% idea on creating a website portfolio.</p>
-          <div class="lab-screenshot">
-            <div class="lab-media">
-              <picture>
-                <source srcset="assets/labs/lab1.png" type="image/svg+xml">
+    <section id="labs" class="section labs">
+      <div class="container">
+        <h2 class="section-title">Laboratory Activities (1 — 5)</h2>
+        <div class="labs-grid">
+          <article class="lab">
+            <h4>Activity 1 — Portfolio</h4>
+            <p>First Activity in Web Systems and Technology with 0% idea on creating a website portfolio.</p>
+            <div class="lab-screenshot">
+              <div class="lab-media">
                 <img src="assets/labs/lab1.png" alt="Lab 1 screenshot" loading="lazy">
-              </picture>
-              <button class="like-btn" data-lab="lab1" aria-pressed="false" aria-label="Like Lab 1">❤ <span class="count">0</span></button>
+                <button class="like-btn" data-lab="lab1" aria-pressed="false" aria-label="Like Lab 1">❤ <span class="count">0</span></button>
+              </div>
+              <p class="lab-links"><a href="https://github.com/renniel-lab/index.html" target="_blank" rel="noopener" class="btn btn-outline">View on GitHub</a></p>
+              <p class="lab-actions"><a class="btn btn-primary open-demo" data-lab="lab1" href="https://renniel-lab.github.io/index.html/" target="_blank" rel="noopener">Open Demo</a></p>
             </div>
-            <p class="lab-links"><a href="https://github.com/renniel-lab/index.html" target="_blank" rel="noopener" class="btn btn-outline">View on GitHub</a></p>
-            <p class="lab-actions"><a class="btn btn-primary open-demo" data-lab="lab1" href="https://renniel-lab.github.io/index.html/" target="_blank" rel="noopener">Open Demo</a></p>
-          </div>
-        </article>
+          </article>
 
-        <article class="lab">
-          <h4>Activity 2</h4>
-          <p>In this activity, we make a table a header and a footer.</p>
-          <div class="lab-screenshot">
-            <div class="lab-media">
-              <picture>
-                <source srcset="assets/labs/lab2.png" type="image/svg+xml">
+          <article class="lab">
+            <h4>Activity 2</h4>
+            <p>In this activity, we make a table a header and a footer.</p>
+            <div class="lab-screenshot">
+              <div class="lab-media">
                 <img src="assets/labs/lab2.png" alt="Lab 2 screenshot" loading="lazy">
-              </picture>
-              <button class="like-btn" data-lab="lab2" aria-pressed="false" aria-label="Like Lab 2">❤ <span class="count">0</span></button>
+                <button class="like-btn" data-lab="lab2" aria-pressed="false" aria-label="Like Lab 2">❤ <span class="count">0</span></button>
+              </div>
+              <p class="lab-links"><a href="https://github.com/renniel-lab/lab2" target="_blank" rel="noopener" class="btn btn-outline">View on GitHub</a></p>
+              <p class="lab-actions"><a class="btn btn-primary open-demo" data-lab="lab2" href="https://renniel-lab.github.io/lab2/Activity%202/" target="_blank" rel="noopener">Open Demo</a></p>
             </div>
-            <p class="lab-links"><a href="https://github.com/renniel-lab/lab2" target="_blank" rel="noopener" class="btn btn-outline">View on GitHub</a></p>
-            <p class="lab-actions"><a class="btn btn-primary open-demo" data-lab="lab2" href="https://renniel-lab.github.io/lab2/Activity%202/" target="_blank" rel="noopener">Open Demo</a></p>
-          </div>
-        </article>
+          </article>
 
-        <article class="lab">
-          <h4>Activity 3</h4>
-          <p>In this activity, we make a toggle darkmode using JavaScript</p>
-          <div class="lab-screenshot">
-            <div class="lab-media">
-              <picture>
-                <source srcset="assets/labs/lab3.png" type="image/svg+xml">
+          <article class="lab">
+            <h4>Activity 3</h4>
+            <p>In this activity, we make a toggle darkmode using JavaScript</p>
+            <div class="lab-screenshot">
+              <div class="lab-media">
                 <img src="assets/labs/lab3.png" alt="Lab 3 screenshot" loading="lazy">
-              </picture>
-              <button class="like-btn" data-lab="lab3" aria-pressed="false" aria-label="Like Lab 3">❤ <span class="count">0</span></button>
+                <button class="like-btn" data-lab="lab3" aria-pressed="false" aria-label="Like Lab 3">❤ <span class="count">0</span></button>
+              </div>
+              <p class="lab-links"><a href="https://github.com/renniel-lab/lab3" target="_blank" rel="noopener" class="btn btn-outline">View on GitHub</a></p>
+              <p class="lab-actions"><a class="btn btn-primary open-demo" data-lab="lab3" href="https://renniel-lab.github.io/lab3/Activity%203/" target="_blank" rel="noopener">Open Demo</a></p>
             </div>
-            <p class="lab-links"><a href="https://github.com/renniel-lab/lab3" target="_blank" rel="noopener" class="btn btn-outline">View on GitHub</a></p>
-            <p class="lab-actions"><a class="btn btn-primary open-demo" data-lab="lab3" href="https://renniel-lab.github.io/lab3/Activity%203/" target="_blank" rel="noopener">Open Demo</a></p>
-          </div>
-        </article>
+          </article>
 
-        <article class="lab">
-          <h4>Activity 4</h4>
-          <p>In this activity, we do a change text using a JavaScript.</p>
-          <div class="lab-screenshot">
-            <div class="lab-media">
-              <picture>
-                <source srcset="assets/labs/lab4.png" type="image/svg+xml">
+          <article class="lab">
+            <h4>Activity 4</h4>
+            <p>In this activity, we do a change text using a JavaScript.</p>
+            <div class="lab-screenshot">
+              <div class="lab-media">
                 <img src="assets/labs/lab4.png" alt="Lab 4 screenshot" loading="lazy">
-              </picture>
-              <button class="like-btn" data-lab="lab4" aria-pressed="false" aria-label="Like Lab 4">❤ <span class="count">0</span></button>
+                <button class="like-btn" data-lab="lab4" aria-pressed="false" aria-label="Like Lab 4">❤ <span class="count">0</span></button>
+              </div>
+              <p class="lab-links"><a href="https://github.com/renniel-lab/lab4" target="_blank" rel="noopener" class="btn btn-outline">View on GitHub</a></p>
+              <p class="lab-actions"><a class="btn btn-primary open-demo" data-lab="lab4" href="https://renniel-lab.github.io/lab4/Activity%204/" target="_blank" rel="noopener">Open Demo</a></p>
             </div>
-            <p class="lab-links"><a href="https://github.com/renniel-lab/lab4" target="_blank" rel="noopener" class="btn btn-outline">View on GitHub</a></p>
-            <p class="lab-actions"><a class="btn btn-primary open-demo" data-lab="lab4" href="https://renniel-lab.github.io/lab4/Activity%204/" target="_blank" rel="noopener">Open Demo</a></p>
-          </div>
-        </article>
+          </article>
 
-        <article class="lab">
-          <h4>Activity 5</h4>
-          <p>In this activity, we make a dom manipulation.</p>
-          <div class="lab-screenshot">
-            <div class="lab-media">
-              <picture>
-                <source srcset="assets/labs/lab5.png" type="image/svg+xml">
+          <article class="lab">
+            <h4>Activity 5</h4>
+            <p>In this activity, we make a dom manipulation.</p>
+            <div class="lab-screenshot">
+              <div class="lab-media">
                 <img src="assets/labs/lab5.png" alt="Lab 5 screenshot" loading="lazy">
-              </picture>
-              <button class="like-btn" data-lab="lab5" aria-pressed="false" aria-label="Like Lab 5">❤ <span class="count">0</span></button>
+                <button class="like-btn" data-lab="lab5" aria-pressed="false" aria-label="Like Lab 5">❤ <span class="count">0</span></button>
+              </div>
+              <p class="lab-links"><a href="https://github.com/renniel-lab/lab5" target="_blank" rel="noopener" class="btn btn-outline">View on GitHub</a></p>
+              <p class="lab-actions"><a class="btn btn-primary open-demo" data-lab="lab5" href="https://renniel-lab.github.io/lab5/JS/" target="_blank" rel="noopener">Open Demo</a></p>
             </div>
-            <p class="lab-links"><a href="https://github.com/renniel-lab/lab5" target="_blank" rel="noopener" class="btn btn-outline">View on GitHub</a></p>
-            <p class="lab-actions"><a class="btn btn-primary open-demo" data-lab="lab5" href="https://renniel-lab.github.io/lab5/JS/" target="_blank" rel="noopener">Open Demo</a></p>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="section container">
-      <h2 class="section-title">Contact</h2>
-      <div class="contact-grid">
-        <form id="contactForm" class="contact-form" novalidate>
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" required />
+    <section id="contact" class="section contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-grid">
+          <form id="contactForm" class="contact-form" novalidate>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required />
 
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" required />
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required />
 
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" required></textarea>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
 
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Send Message</button>
-            <div id="formStatus" class="form-status" aria-live="polite"></div>
-          </div>
-        </form>
-
-        <div class="contact-details">
-          <h3>Get in touch</h3>
-          <p>If you'd like to see the source code for each lab or project, include links in the project cards or contact me.</p>
-          <div class="contact-info">
-            <div class="contact-item">
-              <span class="contact-icon">📧</span>
-              <span>dotdotrenniel@gmail.com</span>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Send Message</button>
+              <div id="formStatus" class="form-status" aria-live="polite"></div>
             </div>
-            <div class="contact-item">
-              <span class="contact-icon">📱</span>
-              <span>+63 948 445 1764</span>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon">📍</span>
-              <span>San Isidro, Magsaysay Davao del Sur, Philippines</span>
+          </form>
+
+          <div class="contact-details">
+            <h3>Get in touch</h3>
+            <p>If you'd like to see the source code for each lab or project, include links in the project cards or contact me.</p>
+            <div class="contact-info">
+              <div class="contact-item">
+                <span class="contact-icon">📧</span>
+                <span>dotdotrenniel@gmail.com</span>
+              </div>
+              <div class="contact-item">
+                <span class="contact-icon">📱</span>
+                <span>+63 948 445 1764</span>
+              </div>
+              <div class="contact-item">
+                <span class="contact-icon">📍</span>
+                <span>San Isidro, Magsaysay Davao del Sur, Philippines</span>
+              </div>
             </div>
           </div>
         </div>
@@ -316,41 +285,44 @@
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <div class="logo">Portfolio</div>
-        <p class="muted">UI/UX designer & developer. Built with HTML, CSS & JS.</p>
-        <div class="footer-socials">
-          <a title="Instagram" href="https://www.instagram.com/ren.exee_/" class="icon">
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a title="Facebook" href="https://www.facebook.com/renniel.dot.dot.2024" class="icon">
-            <i class="fab fa-facebook-f"></i>
-          </a>
-          <a title="GitHub" href="https://github.com/renniel-lab" class="icon">
-            <i class="fab fa-github"></i>
-          </a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">Portfolio</div>
+          <p class="muted">UI/UX designer & developer. Built with HTML, CSS & JS.</p>
+          <div class="footer-socials">
+            <a title="Instagram" href="https://www.instagram.com/ren.exee_/" class="icon">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a title="Facebook" href="https://www.facebook.com/renniel.dot.dot.2024" class="icon">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a title="GitHub" href="https://github.com/renniel-lab" class="icon">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#labs">Labs</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Email: dotdotrenniel@gmail.com</p>
+          <p>Phone: +63 948 445 1764</p>
         </div>
       </div>
-      <div class="footer-links">
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#resume">Resume</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#labs">Labs</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <p>© 2025 Renniel Dotdot — All rights reserved.</p>
       </div>
-      <div class="footer-contact">
-        <h4>Contact</h4>
-        <p>Email: dotdotrenniel@gmail.com</p>
-        <p>Phone: +63 948 445 1764</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container">© 2025 Renniel Dotdot — All rights reserved.</div>
     </div>
   </footer>
 
@@ -364,5 +336,18 @@
       </div>
     </div>
   </div>
+
+  <!-- Fullscreen Gallery Modal -->
+  <div class="gallery-modal" id="galleryModal">
+    <div class="gallery-modal-content">
+      <button class="gallery-modal-close" aria-label="Close gallery">✕</button>
+      <button class="gallery-modal-nav prev" aria-label="Previous image">‹</button>
+      <button class="gallery-modal-nav next" aria-label="Next image">›</button>
+      <img class="gallery-modal-img" src="" alt="">
+      <div class="gallery-counter"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

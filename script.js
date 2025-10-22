@@ -45,20 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Sticky Header
-  if (header) {
-    const onScroll = () => {
-      if (window.scrollY > 100) {
-        header.classList.add('sticky');
-      } else {
-        header.classList.remove('sticky');
-      }
-    };
-    
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll(); // Initial check
-  }
-
   // Active Navigation Link Based on Scroll Position
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
@@ -133,43 +119,6 @@ document.addEventListener('DOMContentLoaded', () => {
       
       let currentIndex = 0;
       
-      // Create navigation buttons if multiple images
-      if (thumbnails.length > 1) {
-        // Add navigation buttons
-        const navPrev = document.createElement('button');
-        navPrev.className = 'gallery-nav prev';
-        navPrev.innerHTML = '‹';
-        navPrev.setAttribute('aria-label', 'Previous image');
-        
-        const navNext = document.createElement('button');
-        navNext.className = 'gallery-nav next';
-        navNext.innerHTML = '›';
-        navNext.setAttribute('aria-label', 'Next image');
-        
-        gallery.querySelector('.gallery-main').appendChild(navPrev);
-        gallery.querySelector('.gallery-main').appendChild(navNext);
-        
-        // Navigation event listeners
-        navPrev.addEventListener('click', (e) => {
-          e.stopPropagation();
-          navigateGallery(-1);
-        });
-        
-        navNext.addEventListener('click', (e) => {
-          e.stopPropagation();
-          navigateGallery(1);
-        });
-        
-        // Keyboard navigation
-        gallery.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowLeft') {
-            navigateGallery(-1);
-          } else if (e.key === 'ArrowRight') {
-            navigateGallery(1);
-          }
-        });
-      }
-      
       // Thumbnail click events
       thumbnails.forEach((thumb, index) => {
         thumb.addEventListener('click', (e) => {
@@ -199,13 +148,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
       
-      function navigateGallery(direction) {
-        let newIndex = currentIndex + direction;
-        if (newIndex < 0) newIndex = thumbnails.length - 1;
-        if (newIndex >= thumbnails.length) newIndex = 0;
-        setActiveImage(newIndex);
-      }
-      
       function setActiveImage(index) {
         currentIndex = index;
         const newSrc = thumbnails[index].getAttribute('data-image');
@@ -220,51 +162,21 @@ document.addEventListener('DOMContentLoaded', () => {
           thumb.classList.toggle('active', i === index);
           thumb.setAttribute('tabindex', i === index ? '0' : '-1');
         });
-        
-        // Update navigation buttons state
-        updateNavButtons();
       }
-      
-      function updateNavButtons() {
-        const prevBtn = gallery.querySelector('.gallery-nav.prev');
-        const nextBtn = gallery.querySelector('.gallery-nav.next');
-        
-        if (thumbnails.length <= 1) {
-          if (prevBtn) prevBtn.style.display = 'none';
-          if (nextBtn) nextBtn.style.display = 'none';
-        }
-      }
-      
-      // Initialize
-      setActiveImage(0);
-      updateNavButtons();
       
       // Make thumbnails focusable
       thumbnails.forEach(thumb => {
         thumb.setAttribute('tabindex', '0');
       });
+      
+      // Initialize
+      setActiveImage(0);
     });
   }
 
   // Fullscreen Gallery Functionality
   function openFullscreenGallery(thumbnails, startIndex) {
-    // Create fullscreen gallery modal
-    const galleryModal = document.createElement('div');
-    galleryModal.className = 'gallery-modal';
-    galleryModal.setAttribute('aria-hidden', 'false');
-    galleryModal.innerHTML = `
-      <div class="gallery-modal-content">
-        <button class="gallery-modal-close" aria-label="Close gallery">✕</button>
-        <button class="gallery-modal-nav prev" aria-label="Previous image">‹</button>
-        <button class="gallery-modal-nav next" aria-label="Next image">›</button>
-        <img class="gallery-modal-img" src="" alt="">
-        <div class="gallery-counter"></div>
-      </div>
-    `;
-    
-    document.body.appendChild(galleryModal);
-    document.body.style.overflow = 'hidden'; // Prevent background scrolling
-    
+    const galleryModal = document.getElementById('galleryModal');
     const modalImg = galleryModal.querySelector('.gallery-modal-img');
     const closeBtn = galleryModal.querySelector('.gallery-modal-close');
     const prevBtn = galleryModal.querySelector('.gallery-modal-nav.prev');
@@ -297,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Event listeners
     function closeGallery() {
-      galleryModal.remove();
+      galleryModal.classList.remove('active');
       document.body.style.overflow = '';
       document.removeEventListener('keydown', handleKeydown);
     }
@@ -314,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     
     function handleKeydown(e) {
-      if (!galleryModal.parentNode) {
+      if (!galleryModal.classList.contains('active')) {
         document.removeEventListener('keydown', handleKeydown);
         return;
       }
@@ -362,6 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Show the modal and initial image
     galleryModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
     showImage(startIndex);
     
     // Focus management for accessibility
@@ -382,13 +295,6 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         openResumeModal();
       }
-    });
-  }
-  
-  if (resumeDownload) {
-    resumeDownload.addEventListener('click', (e) => {
-      e.preventDefault();
-      openResumeModal();
     });
   }
   
@@ -516,31 +422,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Add some sample likes for demonstration
-  function initializeSampleLikes() {
-    const sampleLikes = {
-      'lab1': { count: 12, liked: true },
-      'lab2': { count: 8, liked: false },
-      'lab3': { count: 15, liked: true },
-      'lab4': { count: 6, liked: false },
-      'lab5': { count: 20, liked: true }
-    };
-    
-    if (!localStorage.getItem(storageKey)) {
-      likes = sampleLikes;
-      localStorage.setItem(storageKey, JSON.stringify(sampleLikes));
-      
-      // Update all buttons
-      likeButtons.forEach(btn => {
-        const labId = btn.getAttribute('data-lab');
-        updateLikeButton(btn, labId);
-      });
-    }
-  }
-  
-  // Uncomment the line below to enable sample likes on first load
-  // initializeSampleLikes();
-
   // Portrait Click to Zoom
   const portrait = document.querySelector('.portrait');
   if (portrait) {
@@ -593,7 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Close mobile menu when window is resized to desktop size
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 980 && nav && nav.classList.contains('active')) {
+    if (window.innerWidth > 768 && nav && nav.classList.contains('active')) {
       nav.classList.remove('active');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.innerHTML = '☰';
@@ -601,55 +482,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Touch device optimizations
-  function optimizeForTouch() {
-    // Add touch-specific classes for better UX
-    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
-      document.body.classList.add('touch-device');
+  // Add some sample likes for demonstration
+  function initializeSampleLikes() {
+    const sampleLikes = {
+      'lab1': { count: 12, liked: true },
+      'lab2': { count: 8, liked: false },
+      'lab3': { count: 15, liked: true },
+      'lab4': { count: 6, liked: false },
+      'lab5': { count: 20, liked: true }
+    };
+    
+    if (!localStorage.getItem(storageKey)) {
+      likes = sampleLikes;
+      localStorage.setItem(storageKey, JSON.stringify(sampleLikes));
+      
+      // Update all buttons
+      likeButtons.forEach(btn => {
+        const labId = btn.getAttribute('data-lab');
+        updateLikeButton(btn, labId);
+      });
     }
   }
   
-  optimizeForTouch();
-
-  // Improved mobile menu accessibility
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && nav && nav.classList.contains('active')) {
-      nav.classList.remove('active');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.innerHTML = '☰';
-      document.body.style.overflow = '';
-      toggle.focus();
-    }
-  });
-
-  // Load performance optimization
-  if ('loading' in HTMLImageElement.prototype) {
-    // Browser supports native lazy loading
-    const images = document.querySelectorAll('img[loading="lazy"]');
-    images.forEach(img => {
-      img.src = img.getAttribute('data-src') || img.src;
-    });
-  }
-
-  // Add focus styles for keyboard navigation
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab') {
-      document.body.classList.add('keyboard-navigation');
-    }
-  });
-
-  document.addEventListener('mousedown', () => {
-    document.body.classList.remove('keyboard-navigation');
-  });
+  // Uncomment the line below to enable sample likes on first load
+  // initializeSampleLikes();
 });
-
-// Add CSS for keyboard navigation
-const keyboardStyles = `
-.keyboard-navigation *:focus {
-  outline: 2px solid var(--accent) !important;
-  outline-offset: 2px !important;
-}
-`;
-const styleSheet = document.createElement('style');
-styleSheet.textContent = keyboardStyles;
-document.head.appendChild(styleSheet);
