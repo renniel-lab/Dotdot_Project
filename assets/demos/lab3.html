@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lab 3 — JavaScript DOM</title>
+  <style>body{font-family:Arial,Helvetica,sans-serif;background:#07102a;color:#dfe7ff;padding:20px}main{max-width:900px;margin:0 auto}button{padding:8px 12px;border-radius:6px;background:#ff2b2b;color:#fff;border:0}</style>
+</head>
+<body>
+  <main>
+    <h1>Lab 3 — JavaScript DOM</h1>
+    <p id="count">0</p>
+    <button id="inc">Increment</button>
+    <p><a href="../index.html">Back to portfolio</a></p>
+    <script>let c=0;document.getElementById('inc').addEventListener('click',()=>{c++;document.getElementById('count').textContent=c})</script>
+  </main>
+</body>
+</html>
